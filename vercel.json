@@ -92,11 +92,6 @@
       "permanent": true
     },
     {
-      "source": "/oncology",
-      "destination": "/book-appointment",
-      "permanent": true
-    },
-    {
       "source": "/ophthalmology",
       "destination": "/book-appointment",
       "permanent": true
@@ -195,11 +190,8 @@
   ],
   "routes": [
     {
-      "src": "^/cardiology/?$",
-      "status": 410
-    },
-    {
-      "src": "^/internal-medicine/?$",
+      "src": "^/(oncology|cardiology|internal-medicine)/?$",
+      "dest": "/gone-service.html",
       "status": 410
     }
   ]
