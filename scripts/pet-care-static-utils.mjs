@@ -28,6 +28,7 @@ export const baseRoutes = [
   { path: "/services/diagnostic-care", lastmod: "2026-05-11" },
   { path: "/services/dental-care", lastmod: "2026-05-11" },
   { path: "/services/surgery", lastmod: "2026-05-11" },
+  { path: "/microchipping-san-antonio", lastmod: "2026-11-30" },
   { path: "/privacy-policy", lastmod: "2026-07-28" },
 ];
 
