@@ -208,6 +208,9 @@ function HeroContentBlock() {
     <div className=" flex flex-col gap-[10px] items-start  lg:px-[48px] px-4 lg:w-[880.961px] w-full">
       <HeroHeadlineBlock />
       <HeroSubheadlineBlock />
+      <p className="mx-auto max-w-[680px] px-2 text-center font-manrope text-base leading-relaxed text-[#012d1d] sm:text-lg lg:ml-10 lg:mx-0 lg:px-0 lg:text-left">
+        Looking for a veterinarian in Stone Oak, San Antonio? Lili Veterinary Hospital provides care for dogs and cats, including routine wellness visits and help when pets are sick or injured.
+      </p>
       <div className="lg:ml-10 lg:block flex justify-center lg:w-fit w-full items-center">
         <PawButton
           pawTiltAngle={40}
