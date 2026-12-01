@@ -92,27 +92,7 @@
       "permanent": true
     },
     {
-      "source": "/internal-medicine",
-      "destination": "/book-appointment",
-      "permanent": true
-    },
-    {
-      "source": "/internal-medicine/",
-      "destination": "/book-appointment",
-      "permanent": true
-    },
-    {
       "source": "/oncology",
-      "destination": "/book-appointment",
-      "permanent": true
-    },
-    {
-      "source": "/cardiology",
-      "destination": "/book-appointment",
-      "permanent": true
-    },
-    {
-      "source": "/cardiology/",
       "destination": "/book-appointment",
       "permanent": true
     },
@@ -211,6 +191,16 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "routes": [
+    {
+      "src": "^/cardiology/?$",
+      "status": 410
+    },
+    {
+      "src": "^/internal-medicine/?$",
+      "status": 410
     }
   ]
 }
