@@ -411,12 +411,15 @@ const ServiceVaccination = () => {
       <main className="w-full">
         <ServicesBanner
           title={
-            <>
-              Vitality Through <br className="hidden lg:block" />
-              <span className="text-[#204E1C]  lg:font-medium font-bold">Protection.</span>
-            </>
+            <span className="whitespace-normal">
+              Dog and Cat
+              <br className="sm:hidden" />{" "}
+              Vaccinations
+              <br className="hidden sm:block" />{" "}
+              in Stone Oak, San Antonio
+            </span>
           }
-          description="Vaccinations are the foundational safety net for your pet’s lifelong wellness ecosystem, shielding them from environmental threats."
+          description="Our team provides tailored guidance on core and lifestyle vaccines for dogs and cats in Stone Oak, San Antonio, based on each pet’s needs."
           primaryButtonLabel="View Vaccine Guidance"
           secondaryActionLabel="Book Vaccination Visit"
           onSecondaryClick={ROUTE.bookAppointment}
