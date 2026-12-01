@@ -243,6 +243,51 @@ function renderPrivacyPolicy() {
   });
 }
 
+function renderMicrochipping() {
+  const routePath = "/microchipping-san-antonio";
+  const title = "Pet Microchipping in San Antonio | Lili Veterinary Hospital";
+  const description =
+    "Protect your pet with an ISO-compliant microchip at Lili Veterinary Hospital in San Antonio. Learn how microchip identification works and request an appointment.";
+
+  injectRouteHtml({
+    routePath,
+    head: renderHead({
+      title,
+      description,
+      routePath,
+      jsonLdItems: [
+        buildBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: "Microchipping", path: routePath },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Pet Microchipping",
+          serviceType: "Veterinary microchipping",
+          areaServed: "San Antonio, Texas",
+          provider: {
+            "@type": "VeterinaryCare",
+            name: SITE_NAME,
+            url: SITE_URL,
+          },
+          url: canonical(routePath),
+        },
+      ],
+    }),
+    body: shell(
+      title,
+      `<p><strong>ISO-compliant microchips:</strong> Lili Veterinary Hospital uses ISO-compliant microchips to help identify pets if they become lost. A microchip is an identification aid, not a GPS tracker, and registration details should be kept current.</p>
+      <p>A veterinary clinic or shelter can scan for a microchip and use its unique identification number to look up the contact information associated with the registration.</p>
+      <h2>What to expect</h2>
+      <ol><li>Talk with our team about your pet and the service.</li><li>Our team explains the microchip placement process and answers your questions.</li><li>Register the chip and keep your contact information current.</li></ol>
+      <h2>Request an appointment</h2><p>Contact our San Antonio team to discuss availability and what to expect for your pet.</p>
+      <p><a href="/book-appointment">Request an appointment</a> or call <a href="tel:+12102578496">210-257-8496</a>.</p>`,
+    ),
+  });
+}
+
 function writeSitemap() {
   const routes = [
     ...baseRoutes,
@@ -275,6 +320,7 @@ ${routes
 
 renderLibrary();
 renderPrivacyPolicy();
+renderMicrochipping();
 publishedCategories.forEach(renderCategory);
 publishedArticles.forEach(renderArticle);
 writeSitemap();
