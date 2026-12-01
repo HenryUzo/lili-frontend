@@ -29,6 +29,7 @@ const SERVICE_MENU_ITEMS: NavItem[] = [
   { text: "Diagnostics", link:ROUTE.diagnosticCare},
   { text: "Dental Care", link: ROUTE.dentalCare },
   { text: "Surgery", link: ROUTE.surgery },
+  { text: "Microchipping", link: ROUTE.microchipping },
 ];
 
 const NAVBAR_BG_BY_ROUTE: Record<string, string> = {
@@ -40,6 +41,7 @@ const NAVBAR_BG_BY_ROUTE: Record<string, string> = {
   "/services/diagnostic-care": "#F2F7EE",
   "/services/dental-care": "#F2F7EE",
   "/services/surgery": "#F2F7EE",
+  "/microchipping-san-antonio": "#F2F7EE",
   "/new-patients": "#F2F7EE",
   "/about-us": "#F2F7EE",
   "/contact-us": "#F2F7EE",
