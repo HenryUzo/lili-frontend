@@ -1,6 +1,6 @@
 # SEO Redirect Map
 
-This document preserves high-value legacy WordPress URLs during the Lili Vet website migration to Vercel. Redirects are configured in [C:\Websites\Lilivet\website\vercel.json](C:\Websites\Lilivet\website\vercel.json) as permanent redirects.
+This document preserves high-value legacy WordPress URLs during the Lili Vet website migration to Vercel. Redirects are configured in [C:\Websites\Lilivet\website\vercel.json](C:\Websites\Lilivet\website\vercel.json) with permanent redirects and 410 Gone responses.
 
 ## Current public routes
 
@@ -15,6 +15,7 @@ This document preserves high-value legacy WordPress URLs during the Lili Vet web
 - `/services/diagnostic-care`
 - `/services/dental-care`
 - `/services/surgery`
+- `/microchipping-san-antonio`
 
 ## Redirect map
 
@@ -42,11 +43,11 @@ This document preserves high-value legacy WordPress URLs during the Lili Vet web
 | `/pet-orthopedic-surgery-san-antonio` | `/services/surgery` | `308` | High | No | Surgery specialty intent |
 | `/helpful-links` | `/contact-us` | `308` | Medium | Yes | No resources page exists yet |
 | `/payment-options` | `/contact-us` | `308` | Medium | Yes | No payment/options page exists yet |
-| `/microchipping-san-antonio` | `/book-appointment` | `308` | Medium | Yes | Dedicated microchipping page is missing |
+| `/microchipping-san-antonio` | Current route | `200` | High | No | Dedicated microchipping service page is live |
 | `/nutrition-counseling` | `/book-appointment` | `308` | Medium | Yes | Dedicated nutrition page is missing |
-| `/internal-medicine` | `/book-appointment` | `308` | Medium | Yes | Dedicated internal medicine page is missing |
-| `/oncology` | `/book-appointment` | `308` | Medium | Yes | Dedicated oncology page is missing |
-| `/cardiology` | `/book-appointment` | `308` | Medium | Yes | Dedicated cardiology page is missing |
+| `/internal-medicine` and `/internal-medicine/` | Gone page | `410` | High | No | Clinic does not offer internal medicine |
+| `/oncology` | Gone page | `410` | High | No | Clinic does not offer oncology |
+| `/cardiology` and `/cardiology/` | Gone page | `410` | High | No | Clinic does not offer cardiology |
 | `/ophthalmology` | `/book-appointment` | `308` | Medium | Yes | Dedicated ophthalmology page is missing |
 | `/neurology` | `/book-appointment` | `308` | Medium | Yes | Dedicated neurology page is missing |
 | `/travel-health-certificates` | `/book-appointment` | `308` | Medium | Yes | Dedicated travel certificate page is missing |
@@ -70,11 +71,7 @@ These are also configured because they were present in the previous redirect pas
 
 These routes currently use temporary fallbacks and should become dedicated pages if they matter for search demand:
 
-- Microchipping
 - Nutrition counseling
-- Internal medicine
-- Oncology
-- Cardiology
 - Ophthalmology
 - Neurology
 - Travel health certificates
@@ -92,13 +89,15 @@ curl -I https://lili-frontend-plum.vercel.app/request-appointment
 curl -I https://lili-frontend-plum.vercel.app/urgent-care-san-antonio
 curl -I https://lili-frontend-plum.vercel.app/dental-cleanings-san-antonio
 curl -I https://lili-frontend-plum.vercel.app/microchipping-san-antonio
+curl -I https://lili-frontend-plum.vercel.app/oncology
+curl -I https://lili-frontend-plum.vercel.app/cardiology/
+curl -I https://lili-frontend-plum.vercel.app/internal-medicine/
 ```
 
 Expected:
 
-- HTTP status `301` or `308`
-- `Location` header points to the mapped destination
-- Destination route returns `200`
+- Mapped legacy URLs return `308`, point to the matching destination, and that destination returns `200`.
+- `/oncology`, `/cardiology/`, and `/internal-medicine/` return `410` and display a helpful gone page.
 
 ## Cutover note
 
