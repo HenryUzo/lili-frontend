@@ -212,6 +212,20 @@ export function usePublishedPetCareContent() {
           const normalized = (items as ApiPetCareArticle[]).map(normalizeApiArticle);
           if (normalized.length) petCareArticles = normalized;
         })
+        .catch(async () => {
+          // Keep existing published pages available during a temporary CMS request failure.
+          const response = await fetch("/pet-care-published-content.json", {
+            cache: "no-store",
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!response.ok) return;
+          const payload = await response.json();
+          if (!Array.isArray(payload.items)) return;
+          const normalized = (payload.items as ApiPetCareArticle[])
+            .filter((article) => article.status === "PUBLISHED" && article.reviewStatus === "MEDICALLY_REVIEWED")
+            .map(normalizeApiArticle);
+          if (normalized.length) petCareArticles = normalized;
+        })
         .catch(() => undefined)
         .then(() => {
           petCareContentLoaded = true;
