@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://liliveterinaryhospital.com/sitemap_index.xml
+Sitemap: https://www.liliveterinaryhospital.com/sitemap_index.xml

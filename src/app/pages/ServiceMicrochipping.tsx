@@ -72,9 +72,9 @@ export default function ServiceMicrochipping() {
           provider: {
             "@type": "VeterinaryCare",
             name: "Lili Veterinary Hospital",
-            url: "https://liliveterinaryhospital.com",
+            url: "https://www.liliveterinaryhospital.com",
           },
-          url: "https://liliveterinaryhospital.com/microchipping-san-antonio",
+          url: "https://www.liliveterinaryhospital.com/microchipping-san-antonio",
         }}
       />
 
