@@ -37,7 +37,17 @@
       "permanent": true
     },
     {
+      "source": "/wellness-prevention/",
+      "destination": "/services/wellness-plans",
+      "permanent": true
+    },
+    {
       "source": "/dental-care",
+      "destination": "/services/dental-care",
+      "permanent": true
+    },
+    {
+      "source": "/dental-care/",
       "destination": "/services/dental-care",
       "permanent": true
     },
@@ -47,7 +57,17 @@
       "permanent": true
     },
     {
+      "source": "/diagnostics/",
+      "destination": "/services/diagnostic-care",
+      "permanent": true
+    },
+    {
       "source": "/surgery",
+      "destination": "/services/surgery",
+      "permanent": true
+    },
+    {
+      "source": "/surgery/",
       "destination": "/services/surgery",
       "permanent": true
     },
@@ -62,7 +82,17 @@
       "permanent": true
     },
     {
+      "source": "/emergency/",
+      "destination": "/urgent-care",
+      "permanent": true
+    },
+    {
       "source": "/urgent-care-san-antonio",
+      "destination": "/urgent-care",
+      "permanent": true
+    },
+    {
+      "source": "/urgent-care-san-antonio/",
       "destination": "/urgent-care",
       "permanent": true
     },
@@ -72,7 +102,17 @@
       "permanent": true
     },
     {
+      "source": "/pet-emergency-san-antonio/",
+      "destination": "/urgent-care",
+      "permanent": true
+    },
+    {
       "source": "/dental-cleanings-san-antonio",
+      "destination": "/services/dental-care",
+      "permanent": true
+    },
+    {
+      "source": "/dental-cleanings-san-antonio/",
       "destination": "/services/dental-care",
       "permanent": true
     },
@@ -88,6 +128,11 @@
     },
     {
       "source": "/pet-wellness-preventive-care-san-antonio",
+      "destination": "/services/wellness-plans",
+      "permanent": true
+    },
+    {
+      "source": "/pet-wellness-preventive-care-san-antonio/",
       "destination": "/services/wellness-plans",
       "permanent": true
     },
@@ -152,6 +197,11 @@
       "permanent": true
     },
     {
+      "source": "/wellness-pet-health-plans/",
+      "destination": "/services/wellness-plans",
+      "permanent": true
+    },
+    {
       "source": "/careers",
       "destination": "/contact-us",
       "permanent": true
@@ -172,7 +222,17 @@
       "permanent": true
     },
     {
+      "source": "/pet-eye-surgery-san-antonio/",
+      "destination": "/services/surgery",
+      "permanent": true
+    },
+    {
       "source": "/pet-orthopedic-surgery-san-antonio",
+      "destination": "/services/surgery",
+      "permanent": true
+    },
+    {
+      "source": "/pet-orthopedic-surgery-san-antonio/",
       "destination": "/services/surgery",
       "permanent": true
     },
@@ -182,7 +242,17 @@
       "permanent": true
     },
     {
+      "source": "/soft-tissue-surgery-san-antonio/",
+      "destination": "/services/surgery",
+      "permanent": true
+    },
+    {
       "source": "/vaccination",
+      "destination": "/services/vaccination",
+      "permanent": true
+    },
+    {
+      "source": "/vaccination/",
       "destination": "/services/vaccination",
       "permanent": true
     }
