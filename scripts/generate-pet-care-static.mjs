@@ -35,7 +35,11 @@ async function loadPublishedCmsArticles() {
     if (!response.ok) throw new Error(`CMS returned ${response.status}`);
 
     const payload = await response.json();
-    const articles = Array.isArray(payload.items) ? payload.items : [];
+    if (!Array.isArray(payload.items)) throw new Error("CMS returned an invalid article list");
+    const articles = payload.items.filter((article) =>
+      article.status === "PUBLISHED" && article.reviewStatus === "MEDICALLY_REVIEWED",
+    );
+    fs.writeFileSync(path.join(distDir, "pet-care-published-content.json"), JSON.stringify({ items: articles }));
     setPetCareArticles(
       articles.map((article) => ({
         ...article,
