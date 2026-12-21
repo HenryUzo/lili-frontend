@@ -7,7 +7,7 @@ import {
 import PhoneCallDialog from "../../reuseable-components/call-modal";
 import { ROUTE } from "../../../router";
 import { trackCallClick } from "../../../lib/analytics";
-import logo from "../../assests/images/logo.svg";
+import logo from "../../assests/images/logo-christmas.svg";
 
 type NavItem = {
   text: string;
@@ -71,7 +71,7 @@ function StaticNavbarLogo({
       <img
         src={logo}
         alt="LiliVet logo"
-        className="block h-full w-full object-contain"
+        className="absolute bottom-0 -left-[19.28%] block h-auto w-[119.28%]"
         draggable={false}
       />
     </div>
@@ -358,7 +358,7 @@ export default function Navbar() {
         style={{ backgroundColor: navbarBg }}
       >
         <div className="flex items-center justify-between px-[24px] py-[16px] md:px-[64px] md:py-[24px]">
-          <div className="relative h-[68.73px] w-[82.4px] shrink-0">
+          <div className="relative mt-[28px] h-[68.73px] w-[82.4px] shrink-0">
             <StaticNavbarLogo className="h-full w-full" />
           </div>
 
@@ -433,7 +433,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between border-b border-[#b5d87a] px-[24px] py-[20px]">
-          <StaticNavbarLogo className="h-[68.73px] w-[82.4px]" />
+          <StaticNavbarLogo className="mt-[24px] h-[68.73px] w-[82.4px]" />
 
           <button
             className="rounded-full p-2 transition-colors hover:bg-[#c4e080]"
