@@ -1,3 +1,4 @@
+import { PetCareFormattedText } from "../../components/pet-care/PetCareFormattedText";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ChevronDown, Home, ListChecks, ShieldCheck } from "lucide-react";
@@ -277,9 +278,9 @@ export function PetCareArticle() {
                     </figure>
                   ) : (
                     section.content.map((paragraph) => (
-                      <p key={paragraph} className="text-lg leading-9 text-[#384A40]">
-                        {paragraph}
-                      </p>
+                      <div key={paragraph} className="text-lg leading-9 text-[#384A40]">
+                        <PetCareFormattedText value={paragraph} />
+                      </div>
                     ))
                   )}
                   {section.bullets && (
