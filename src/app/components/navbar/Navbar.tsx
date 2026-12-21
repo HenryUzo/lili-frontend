@@ -18,6 +18,7 @@ type NavItem = {
 const MAIN_NAV_ITEMS: NavItem[] = [
   { text: "Home", link: "/", exact: true },
   { text: "Urgent Care", link: ROUTE.urgentCare },
+  { text: "Pet Care Library", link: ROUTE.petCare },
   { text: "New Patients", link: ROUTE.newPatients },
   { text: "About", link: ROUTE.aboutUs },
   { text: "Contact", link:ROUTE.contact },
