@@ -17,6 +17,7 @@ import {
 import { ROUTE } from "../../../router";
 import svgPaths from "../svgpath";
 import footerLogo from "../../assests/images/footer-logo.svg";
+import ChristmasHat from "../holiday-logo/ChristmasHat";
 import mapMoney from "../../assests/images/location-money.svg";
 
 function handleFooterShare() {
@@ -199,7 +200,10 @@ const FooterIntro = () => (
       aria-label="Go to homepage"
       className="transition hover:opacity-85"
     >
-      <img src={footerLogo} alt="Lili Veterinary Hospital" />
+      <span className="relative inline-block">
+        <img src={footerLogo} alt="Lili Veterinary Hospital" />
+        <ChristmasHat footer />
+      </span>
     </Link>
 
     <div className="max-w-[320px] w-full">
