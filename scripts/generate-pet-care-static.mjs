@@ -251,7 +251,7 @@ function renderMicrochipping() {
   const routePath = "/microchipping-san-antonio";
   const title = "Pet Microchipping in San Antonio | Lili Veterinary Hospital";
   const description =
-    "Protect your pet with an ISO-compliant microchip at Lili Veterinary Hospital in San Antonio. Learn how microchip identification works and request an appointment.";
+    "Dog and cat microchipping in San Antonio. Learn how ISO-compliant chips and registration help identify lost pets. Request a visit at Lili Veterinary Hospital.";
 
   injectRouteHtml({
     routePath,
