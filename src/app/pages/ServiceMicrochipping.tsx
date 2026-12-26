@@ -50,6 +50,11 @@ const questions = [
       "The chip works best as a way to reunite you with your pet when its registration is linked to current contact information. Keep your details updated with the registry after you move or change phone numbers.",
   },
   {
+    question: "How can I check my pet’s registration before travel?",
+    answer:
+      "Check the contact details with the registry that holds your pet’s microchip number. If you do not know the number, ask your veterinary team about scanning your pet for the chip.",
+  },
+  {
     question: "Can I ask about microchipping during a visit?",
     answer:
       "Yes. Request an appointment or call the clinic, and our team can discuss your pet’s needs and answer questions about the service.",
@@ -61,7 +66,7 @@ export default function ServiceMicrochipping() {
     <>
       <Seo
         title="Pet Microchipping in San Antonio | Lili Veterinary Hospital"
-        description="Protect your pet with an ISO-compliant microchip at Lili Veterinary Hospital in San Antonio. Learn how microchip identification works and request an appointment."
+        description="Dog and cat microchipping in San Antonio. Learn how ISO-compliant chips and registration help identify lost pets. Request a visit at Lili Veterinary Hospital."
         path={ROUTE.microchipping}
         structuredData={{
           "@context": "https://schema.org",

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ChevronDown, Home, ListChecks, ShieldCheck } from "lucide-react";
 import Seo from "../../components/seo/Seo";
+import { ROUTE } from "../../../router";
 import {
   ArticleChecklist,
   ArticleBreadcrumbs,
@@ -352,6 +353,19 @@ export function PetCareArticle() {
                 articleCategory={article.categorySlug}
                 ctaLocation="pet_care_article_related_service"
               />
+
+              {/microchip|lost[-_](?:pet|dog|cat)|boarding/i.test(article.slug) &&
+                article.relatedService.path !== ROUTE.microchipping && (
+                  <InlineServiceCTA
+                    title="Learn about pet microchipping"
+                    text="A registered microchip can help a finder contact you if your pet goes missing. Keep your registry contact details current."
+                    servicePath={ROUTE.microchipping}
+                    serviceLabel="View Microchipping Care"
+                    articleSlug={article.slug}
+                    articleCategory={article.categorySlug}
+                    ctaLocation="pet_care_article_microchipping"
+                  />
+                )}
 
               <section className="space-y-5">
                 <h2 className="text-3xl font-bold text-[#073D2A]">Related articles</h2>

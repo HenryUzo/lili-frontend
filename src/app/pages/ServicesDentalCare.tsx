@@ -877,15 +877,15 @@ const ServicesDentalCare = () => {
     <>
     <Seo
       title="Pet Dental Care in San Antonio | Lili Veterinary Hospital"
-      description="Help protect your pet’s teeth, gums, and overall health with dental care from Lili Veterinary Hospital in San Antonio."
+      description="Explore dental exams and professional cleanings for dogs and cats in San Antonio. Request a dental visit at Lili Veterinary Hospital."
       path={ROUTE.dentalCare}
     />
      <main className="w-full">
       <ServicesBanner
         title={
           <>
-            Dental Care That Supports <br className="hidden lg:block" />
-            <span className="text-[#204E1C]  bold">Long-Term Vitality</span>
+            Dog and Cat Dental Care <br className="hidden lg:block" />
+            <span className="text-[#204E1C] bold">in San Antonio</span>
           </>
         }
         description="Beyond a bright smile, oral health is a vital window into your
