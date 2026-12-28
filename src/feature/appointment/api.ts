@@ -1,4 +1,5 @@
 import { api } from "../../lib/api/clients";
+import type { AppointmentAttribution } from "../../lib/attribution";
 
 
 export type AppointmentDraftResponse = {
@@ -216,4 +217,37 @@ export async function submitAppointmentReschedule(
   );
 
   return response.data;
+}
+
+export type AppointmentBookingSettings = {
+  mode: "STANDARD" | "SIMPLIFIED";
+  timezone: "America/Chicago";
+  maxDaysAhead: number;
+  hours: {
+    weekdays: { open: string; close: string };
+    saturday: { open: string; close: string };
+    sunday: null;
+  };
+};
+
+export async function getAppointmentBookingSettings() {
+  const response = await api.get<AppointmentBookingSettings>("/appointment-booking/settings");
+  return response.data;
+}
+
+export async function submitSimplifiedAppointment(payload: {
+  clientFullName: string;
+  petName: string;
+  petType: "DOG" | "CAT";
+  email: string;
+  phoneNumber: string;
+  reasonForVisit: string;
+  preferredDate: string;
+  preferredTime: string;
+  preferredSelections: Array<{ date: string; time: string }>;
+  website: string;
+  attribution?: AppointmentAttribution;
+}) {
+  const response = await api.post("/appointment-booking/simplified", payload);
+  return response.data as { id: string; requestedDate: string; requestedTime: string; requestedSelections: Array<{ date: string; time: string }>; timezone: string };
 }
