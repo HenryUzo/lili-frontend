@@ -9,6 +9,7 @@ import {
 
 const checks = [
   { path: "/privacy-policy", title: "Privacy Policy", privacyPolicy: true },
+  { path: "/services/vaccination", title: "Pet Vaccinations in San Antonio", vaccination: true },
   { path: "/pet-care", title: "Pet Care Library" },
   { path: `/pet-care/category/${publishedCategories[0]?.slug}`, title: publishedCategories[0]?.label },
   { path: `/pet-care/${publishedArticles[0]?.slug}`, title: publishedArticles[0]?.title, article: true },
@@ -38,6 +39,12 @@ for (const check of checks) {
   assert(html.includes('type="application/ld+json"'), `${check.path}: JSON-LD missing`);
   assert(html.includes(check.title), `${check.path}: expected page title text missing`);
   assert(html.includes('name="robots" content="index,follow"'), `${check.path}: index,follow missing`);
+
+  if (check.vaccination) {
+    assert(html.includes("Dog and Cat Vaccinations in Stone Oak, San Antonio"), `${check.path}: service heading missing`);
+    assert(html.includes('href="/book-appointment"'), `${check.path}: booking link missing`);
+    assert(html.includes('"@type":"Service"'), `${check.path}: Service JSON-LD missing`);
+  }
 
   if (check.privacyPolicy) {
     assert(html.includes("respects the privacy of our clients"), `${check.path}: opening policy content missing`);
