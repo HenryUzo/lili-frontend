@@ -292,6 +292,50 @@ function renderMicrochipping() {
   });
 }
 
+function renderVaccination() {
+  const routePath = "/services/vaccination";
+  const title = "Pet Vaccinations in San Antonio | Lili Veterinary Hospital";
+  const description =
+    "Protect your dog or cat with vaccination services from Lili Veterinary Hospital in San Antonio, including routine vaccines, boosters, and preventive care guidance.";
+
+  injectRouteHtml({
+    routePath,
+    head: renderHead({
+      title,
+      description,
+      routePath,
+      jsonLdItems: [
+        buildBreadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Vaccination", path: routePath },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Dog and Cat Vaccinations",
+          serviceType: "Veterinary vaccination",
+          areaServed: "San Antonio, Texas",
+          provider: {
+            "@type": "VeterinaryCare",
+            name: SITE_NAME,
+            url: SITE_URL,
+          },
+          url: canonical(routePath),
+        },
+      ],
+    }),
+    body: shell(
+      "Dog and Cat Vaccinations in Stone Oak, San Antonio",
+      `<p>Our team provides tailored guidance on core and lifestyle vaccines for dogs and cats in Stone Oak, San Antonio, based on each pet’s needs.</p>
+      <h2>Vaccine guidance for dogs and cats</h2>
+      <p>We tailor vaccine recommendations to your pet's lifestyle, health and individual needs. Our team can discuss routine vaccines, boosters and preventive care during your visit.</p>
+      <h2>What to expect at your vaccination visit</h2>
+      <p>We'll review your pet's history, discuss an appropriate vaccine plan and explain any recommended next steps.</p>
+      <p><a href="/book-appointment">Book a vaccination visit</a> or <a href="/contact-us">contact our San Antonio team</a> with questions.</p>`,
+    ),
+  });
+}
+
 function writeSitemap() {
   const routes = [
     ...baseRoutes,
@@ -325,6 +369,7 @@ ${routes
 renderLibrary();
 renderPrivacyPolicy();
 renderMicrochipping();
+renderVaccination();
 publishedCategories.forEach(renderCategory);
 publishedArticles.forEach(renderArticle);
 writeSitemap();
